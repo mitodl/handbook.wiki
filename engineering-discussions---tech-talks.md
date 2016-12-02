@@ -6,7 +6,7 @@
 
 # Discussion ideas
 
-Trying to convince us to rewrite micromasters in Haskell? Think we need to use Plone instead of Django? Put yr topic ideas here!
+Trying to convince us to rewrite MicroMasters in Haskell? Think we need to use Plone instead of Django? Put yr topic ideas here!
 
 | Topic                    | Author |
 |--------------------------|--------|
@@ -14,3 +14,4 @@ Trying to convince us to rewrite micromasters in Haskell? Think we need to use P
 | Functional JS            | Alice  |
 | Build pipelines / deployment | Peter |
 | Self service ops         | Tobias |
+| Our testing blind spots | George |
