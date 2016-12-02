@@ -13,3 +13,4 @@ Trying to convince us to rewrite micromasters in Haskell? Think we need to use P
 | knowledge base tooling   | Tobias |
 | Functional JS            | Alice  |
 | Build pipelines / deployment | Peter |
+| Self service ops         | Tobias |
