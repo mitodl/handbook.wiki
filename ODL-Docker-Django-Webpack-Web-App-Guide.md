@@ -11,7 +11,6 @@
     - Recommended install method: [Installer on Node website](https://nodejs.org/en/download/)
     - *NOTE: No specific versions have been chosen yet for NPM.*
   - Yarn
-    - Recommended install method: npm
     - Some of our projects ship with a helpful yarn installation script: `sudo node ./scripts/install_yarn.js`
     - If the the install script doesn't exist, install by running: `npm install -g yarn@0.27.0` (or whatever version is specified for yarn in `package.json`; use `sudo` as necessary)
 
