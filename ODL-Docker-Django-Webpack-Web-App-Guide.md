@@ -110,26 +110,21 @@ docker-compose run web tox /path/to/test.py -- -k test_some_logic
 # Run Python linter
 docker-compose run web pylint
 
-### JS TESTS
+### JS/CSS TESTS/LINTING
 # Run JS tests via helper script (this file may exist at the project root or in ./scripts/test)
 ./js_test.sh
 # Run JS tests in specific file
 ./js_test.sh path/to/file.js
 # Run JS tests in specific file with a description that matches some text
 ./js_test.sh path/to/file.js "should test basic arithmetic"
-
-# Run the JS tests with coverage report
-docker-compose run watch npm run-script coverage
-# run the JS tests without coverage report
-docker-compose run watch npm test
-# run a single JS test file
-docker-compose run watch npm test /path/to/test.js
 # Run the JS linter
 docker-compose run watch npm run lint
-# Run JS type-checking
-docker-compose run watch npm run flow
 # Run SCSS linter
 docker-compose run watch npm run scss_lint
+# [Linux] Run JS type-checking
+docker-compose run watch npm run flow
+# [OSX] Run JS type-checking
+npm run-script flow
 ```
 
 # Troubleshooting
