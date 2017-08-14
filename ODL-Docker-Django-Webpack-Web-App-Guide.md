@@ -1,6 +1,14 @@
 ⚠️ *UNDER CONSTRUCTION* ⚠️
 
-## Major Dependencies
+**SECTIONS**
+1. [Installation](#installation)
+2. [Running and Accessing the App](#running-and-accessing-the-app)
+3. [Troubleshooting](#troubleshooting)
+
+
+# Installation
+
+### Major Dependencies
 - Docker
   - _[OSX only]_ Recommended OSX install method: [Download from Docker website](https://docs.docker.com/mac/)
 - docker-compose
@@ -16,16 +24,16 @@
 
 All commands in this guide should be run from the root directory of your project's repository (unless specified otherwise).
 
-## _(OSX only)_ Create a Docker VM for this app
+### _(OSX only)_ Create a Docker VM for this app
 
-Replace "MYAPPLICATION" with a name that indicates the project (e.g.: `mm` or `micromasters` for the MicroMasters project). Allowed characters for the machine name: alphanumeric characters, periods, and dashes.
+Replace `MACHINENAME` with a name that indicates the project (e.g.: `mm` or `micromasters` for the MicroMasters project). Allowed characters for the machine name: alphanumeric characters, periods, and dashes.
 
-    docker-machine create --driver virtualbox MYAPPLICATION
-    docker-machine start MYAPPLICATION
-    # 'docker-machine env (machine_name)' prints export commands for important environment variables
-    eval "$(docker-machine env MYAPPLICATION)"
+    docker-machine create --driver virtualbox MACHINENAME
+    docker-machine start MACHINENAME
+    # 'docker-machine env MACHINENAME' prints export commands for important environment variables
+    eval "$(docker-machine env MACHINENAME)"
 
-## Docker Container Configuration and Start-up
+### Docker Container Setup
 
 #### 1) Create your ``.env`` file
  
@@ -43,17 +51,21 @@ Create the database tables from the Django models:
 
     docker-compose run web ./manage.py migrate
 
-#### 4) Run the container
-Start all the services that are required to run the app:
-
-    docker-compose up
-
-In another terminal tab, navigate to the open_discussions directory
-and add a superuser in the now-running Docker container:
+#### 3) Create a superuser
+You will be prompted for the username and some other details for this user.
 
     docker-compose run web ./manage.py createsuperuser
 
-#### 5) _[OSX only]_ Set up and run the webpack dev server on your host machine
+
+# Running and Accessing the App
+
+#### 1) _[OSX only]_ Make sure the right environment variables are set before running the container or executing any commands: 
+
+```
+eval "$(docker-machine env MACHINENAME)"
+```
+
+#### 2) _[OSX only]_ Set up and run the webpack dev server on your host machine
 
 In a separate terminal tab, use the webpack helper script to install npm modules and run the dev server:
 
@@ -61,19 +73,64 @@ In a separate terminal tab, use the webpack helper script to install npm modules
 
 *NOTE: The ``--install`` flag is only needed if you're starting up for the first time, or if updates have been made to the packages in ``./package.json``.*
 
-## navigate...
+#### 3) Run the container
+Start all the services that are required to run the app:
+
+    docker-compose up
+
+#### 4) Navigate to the running app in your browser
 
 Your app should now be accessible via browser:
 
 1. The URL of the locally-running site needs to include the port number that the `nginx` service is running on.
-  - One-line command to figure out that port number: `docker-compose ps nginx | perl -nle '/[0-9\.]*:(\d+)/ && print "$1";'`
-  - This port number is specified for the `nginx` service in `docker-compose.yml`
+    - One-line command to figure out that port number: `docker-compose ps nginx | perl -nle '/[0-9\.]*:(\d+)/ && print "$1";'`
+    - This port number is specified for the `nginx` service in `docker-compose.yml`
 1. _[Linux only]:_ Navigate to `localhost:PORT` (e.g.: `localhost:8079`)
-1. _[OSX only]:_ Run ``docker-machine ip`` to see the IP that has been assigned for your docker VM, then navigate to `http://YOUR_MACHINE_IP:PORT` (e.g.: `192.168.99.100:8079`)
+1. _[OSX only]:_ Run ``docker-machine ip`` to see the IP that has been assigned for your docker VM, then navigate to `YOUR_MACHINE_IP:PORT` (e.g.: `192.168.99.100:8079`)
 
 ## Running Commands and Testing
 
-As shown above, manage commands can be executed on the Docker-contained
-open_discussions app. For example, you can run a Python shell with the following command:
+You can run a Django shell with the following command:
 
     docker-compose run web ./manage.py shell
+
+There are a few different commands for running tests/linters:
+
+```bash
+# Run the full suite via helper script
+./test_suite.sh
+
+### PYTHON TESTS/LINTING
+# Run Python tests
+docker-compose run web tox
+# Run Python tests in a single file
+docker-compose run web tox /path/to/test.py
+# Run Python test cases in a single file that match some function/class name
+docker-compose run web tox /path/to/test.py -- -k test_some_logic
+# Run Python linter
+docker-compose run web pylint
+
+### JS TESTS
+# Run JS tests via helper script (this file may exist at the project root or in ./scripts/test)
+./js_test.sh
+# Run JS tests in specific file
+./js_test.sh path/to/file.js
+# Run JS tests in specific file with a description that matches some text
+./js_test.sh path/to/file.js "should test basic arithmetic"
+
+# Run the JS tests with coverage report
+docker-compose run watch npm run-script coverage
+# run the JS tests without coverage report
+docker-compose run watch npm test
+# run a single JS test file
+docker-compose run watch npm test /path/to/test.js
+# Run the JS linter
+docker-compose run watch npm run lint
+# Run JS type-checking
+docker-compose run watch npm run flow
+# Run SCSS linter
+docker-compose run watch npm run scss_lint
+```
+
+# Troubleshooting
+
