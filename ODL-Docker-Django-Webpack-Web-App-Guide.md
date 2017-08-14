@@ -88,7 +88,7 @@ Your app should now be accessible via browser:
 1. _[Linux only]:_ Navigate to `localhost:PORT` (e.g.: `localhost:8079`)
 1. _[OSX only]:_ Run ``docker-machine ip`` to see the IP that has been assigned for your docker VM, then navigate to `YOUR_MACHINE_IP:PORT` (e.g.: `192.168.99.100:8079`)
 
-## Running Commands and Testing
+### Running Commands and Testing
 
 You can run a Django shell with the following command:
 
