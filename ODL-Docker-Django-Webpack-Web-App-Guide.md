@@ -1,12 +1,12 @@
 ⚠️ *UNDER CONSTRUCTION* ⚠️
 
 **SECTIONS**
-1. [Installation](#installation)
+1. [Initial Setup](#initial-setup)
 2. [Running and Accessing the App](#running-and-accessing-the-app)
 3. [Troubleshooting](#troubleshooting)
 
 
-# Installation
+# Initial Setup
 
 ### Major Dependencies
 - Docker
@@ -129,3 +129,18 @@ npm run-script flow
 
 # Troubleshooting
 
+#### _[OSX only]_ `docker-compose up` hanging on "Waiting for an IP..." or "Waiting for SSH to be available..."
+
+These errors can often be solved by powering off the VM in VirtualBox and trying again (docker-machine will automatically restart the VM). Open the VirtualBox app, right-click on the machine in the left column, and click Close > Power Off.
+
+#### `node-sass` error when running the webpack_dev_server.sh script or `yarn install`
+
+Try running `npm rebuild node-sass`, then running the previous command again.
+
+#### Error message indicating that the `auth_user` table doesn't exist
+
+Try running `docker-compose run web ./manage.py migrate auth`, then running `docker-compose run web ./manage.py migrate`.
+
+#### _[OSX only]_ Everything is broken and I need a fresh start
+
+If your machine state seems absolutely beyond repair, you can run `docker-machine rm -f MACHINENAME` to destroy the VM and start over with the normal [initial setup steps](#initial-setup).
