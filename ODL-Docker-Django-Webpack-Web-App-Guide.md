@@ -1,5 +1,3 @@
-⚠️ *UNDER CONSTRUCTION* ⚠️
-
 **SECTIONS**
 1. [Initial Setup](#initial-setup)
 2. [Running and Accessing the App](#running-and-accessing-the-app)
