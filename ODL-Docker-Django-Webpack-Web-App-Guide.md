@@ -139,7 +139,7 @@ Try running `npm rebuild node-sass`, then running the previous command again.
 
 #### Error message indicating that the `auth_user` table doesn't exist
 
-Try running `docker-compose run web ./manage.py migrate auth`, then running `docker-compose run web ./manage.py migrate`.
+Try running `docker-compose run web ./manage.py migrate auth`, then run `docker-compose run web ./manage.py migrate`.
 
 #### _[OSX only]_ Everything is broken and I need a fresh start
 
